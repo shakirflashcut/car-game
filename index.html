@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
     <meta name="theme-color" content="#1b1614">
-    <meta name="description" content="A free 3D highway car game. Play in your browser.">
+    <meta name="description" content="A free 3D highway bike game. Play in your browser.">
     <title>Sunset Highway</title>
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira:wdth,wght@75..125,400..800&display=swap">
@@ -53,11 +53,11 @@
     <!-- Start screen -->
     <section id="menu">
         <h1>Sunset Highway</h1>
-        <p class="keys">Arrow keys to drive. Space for nitro.<br>Pass close to traffic for extra points.</p>
-        <p class="keys phone">Hold the arrows to steer. The car speeds up by itself.<br>Pass close to traffic for extra points.</p>
-        <div id="colours" role="group" aria-label="Car colour"></div>
+        <p class="keys">Arrow keys to ride. Space for nitro.<br>Pass close to traffic for extra points.</p>
+        <p class="keys phone">Hold the arrows to steer. The bike speeds up by itself.<br>Pass close to traffic for extra points.</p>
+        <div id="colours" role="group" aria-label="Bike colour"></div>
         <button id="start" class="main" disabled>Loading 0%</button>
-        <p class="credit">Car: <a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept" target="_blank" rel="noopener">Car Concept</a> by Unity Fan and Darmstadt Graphics Group, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, simplified. Sky light: Poly Haven.</p>
+        <p class="credit">Sky light: Poly Haven.</p>
     </section>
 
     <!-- Pause and game over screen -->
@@ -69,7 +69,7 @@
             <div><dt>Top speed</dt><dd id="finalSpeed">0 km/h</dd></div>
         </dl>
         <button id="again" class="main">Play again</button>
-        <button id="toMenu" class="plain">Change car colour</button>
+        <button id="toMenu" class="plain">Change bike colour</button>
     </section>
 
     <script type="module" src="game.js"></script>
