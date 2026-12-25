@@ -94,15 +94,15 @@ body.play #hud { display: block; }
 
 .score, .speed { position: absolute; font-variant-numeric: tabular-nums; }
 .score { top: max(20px, env(safe-area-inset-top)); left: max(26px, env(safe-area-inset-left)); }
-.speed { right: max(28px, env(safe-area-inset-right)); bottom: max(22px, env(safe-area-inset-bottom)); text-align: right; }
+.speed { top: max(20px, env(safe-area-inset-top)); right: calc(max(24px, env(safe-area-inset-right)) + 64px); padding: 8px 16px 12px; border-radius: 8px; background: rgb(27 22 20 / .45); text-align: right; }
 
 .score { padding: 10px 16px 8px; border-radius: 8px; background: rgb(27 22 20 / .45); }
 .score strong { display: block; font-size: 46px; line-height: 1; font-stretch: 80%; }
-.speed strong { display: block; font-size: 104px; line-height: .86; font-stretch: 78%; font-weight: 800; }
+.speed strong { display: block; font-size: 46px; line-height: 1; font-stretch: 80%; font-weight: 800; }
 .score span, .speed span { font-size: 17px; }
 .speed b { display: inline-block; min-width: 1.6em; margin-left: 8px; padding: 0 6px; border-radius: 4px; background: var(--paper); color: var(--ink); text-align: center; text-shadow: none; }
 
-.nitro { width: 210px; height: 10px; margin: 12px 0 0 auto; border-radius: 5px; background: rgb(27 22 20 / .55); overflow: hidden; }
+.nitro { width: 130px; height: 8px; margin: 6px 0 0 auto; border-radius: 5px; background: rgb(27 22 20 / .55); overflow: hidden; }
 .nitro i { display: block; height: 100%; width: 100%; background: var(--hot); transform-origin: right; }
 
 #pauseButton {
@@ -149,11 +149,9 @@ body.touch.play #touch { display: block; }
 #touch [data-key="nitro"] { right: max(18px, env(safe-area-inset-right)); }
 #touch [data-key="brake"] { right: calc(max(18px, env(safe-area-inset-right)) + 98px); }
 
-/* the speed moves to the top so thumbs do not cover it */
-body.touch .speed { top: max(18px, env(safe-area-inset-top)); bottom: auto; right: calc(max(24px, env(safe-area-inset-right)) + 62px); }
-body.touch .speed strong { font-size: 54px; }
+body.touch .speed strong { font-size: 38px; }
 body.touch .speed span { font-size: 14px; }
-body.touch .nitro { width: 120px; margin-top: 6px; }
+body.touch .nitro { width: 90px; }
 body.touch .score strong { font-size: 38px; }
 
 @media (max-width: 480px) {
@@ -178,4 +176,9 @@ body.touch .score strong { font-size: 38px; }
 
 @media (prefers-reduced-motion: reduce) {
     #toast.show { animation-timing-function: steps(1); }
+}
+
+/* the start screen on a phone held upright: dark behind the words */
+@media (max-aspect-ratio: 1/1) {
+    section { background: linear-gradient(to top, rgb(27 22 20 / .94) 45%, rgb(27 22 20 / .55) 62%, transparent 78%); }
 }
