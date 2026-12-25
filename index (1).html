@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+    <meta name="theme-color" content="#1b1614">
+    <meta name="description" content="A free 3D highway car game. Play in your browser.">
+    <title>Sunset Highway</title>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira:wdth,wght@75..125,400..800&display=swap">
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Three.js: the free library that draws 3D -->
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.js",
+            "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.188.0/examples/jsm/"
+        }
+    }
+    </script>
+</head>
+<body class="menu">
+
+    <!-- The game is drawn here -->
+    <canvas id="game"></canvas>
+
+    <!-- Shown while driving -->
+    <div id="hud">
+        <div class="score">
+            <strong id="score">0</strong>
+            <span>Best <b id="best">0</b></span>
+        </div>
+        <div class="speed">
+            <strong id="speed">0</strong>
+            <span>km/h <b id="gear">1</b></span>
+            <div class="nitro"><i id="nitro"></i></div>
+        </div>
+        <button id="pauseButton" aria-label="Pause">
+            <svg viewBox="0 0 24 24"><path d="M7 5h3.5v14H7zM13.500 5H17v14h-3.500z"/></svg>
+        </button>
+        <p id="toast" role="status"></p>
+    </div>
+
+    <!-- Buttons for phones -->
+    <div id="touch">
+        <button data-key="left" aria-label="Steer left"><svg viewBox="0 0 24 24"><path d="M16 4 6 12l10 8z"/></svg></button>
+        <button data-key="right" aria-label="Steer right"><svg viewBox="0 0 24 24"><path d="m8 4 10 8-10 8z"/></svg></button>
+        <button data-key="brake" class="word">Brake</button>
+        <button data-key="nitro" class="word hot">Nitro</button>
+    </div>
+
+    <!-- Start screen -->
+    <section id="menu">
+        <h1>Sunset Highway</h1>
+        <p class="keys">Arrow keys to drive. Space for nitro.<br>Pass close to traffic for extra points.</p>
+        <p class="keys phone">Hold the arrows to steer. The car speeds up by itself.<br>Pass close to traffic for extra points.</p>
+        <div id="colours" role="group" aria-label="Car colour"></div>
+        <button id="start" class="main" disabled>Loading 0%</button>
+        <p class="credit">Car: <a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept" target="_blank" rel="noopener">Car Concept</a> by Unity Fan and Darmstadt Graphics Group, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, simplified. Sky light: Poly Haven.</p>
+    </section>
+
+    <!-- Pause and game over screen -->
+    <section id="over" hidden>
+        <h2 id="overTitle">Crashed</h2>
+        <dl>
+            <div><dt>Score</dt><dd id="finalScore">0</dd></div>
+            <div><dt>Distance</dt><dd id="finalDistance">0 km</dd></div>
+            <div><dt>Top speed</dt><dd id="finalSpeed">0 km/h</dd></div>
+        </dl>
+        <button id="again" class="main">Play again</button>
+        <button id="toMenu" class="plain">Change car colour</button>
+    </section>
+
+    <script type="module" src="game.js"></script>
+</body>
+</html>
